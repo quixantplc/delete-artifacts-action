@@ -94,7 +94,7 @@ func main() {
 
 	err = instance.Run()
 	if err != nil {
-		log.Error("Failed to run the action.")
+		log.WithFields(log.Fields{"error": err}).Fatal("Failed to run the action.")
 	}
 }
 
