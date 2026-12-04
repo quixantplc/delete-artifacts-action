@@ -102,7 +102,7 @@ func parseOptionalInt64(input string) *int64 {
 	var result *int64 = nil
 	if len(input) > 0 {
 		r, err := strconv.ParseInt(input, 10, 64)
-		if err != nil && r > 0 {
+		if err == nil && r > 0 {
 			result = &r
 		} else {
 			result = nil

@@ -91,6 +91,5 @@ branding:
   color: 'blue'
 runs:
   using: docker
-  image: docker://jimschubert/delete-artifacts-action:latest
-#  image: Dockerfile
+  image: Dockerfile
 
