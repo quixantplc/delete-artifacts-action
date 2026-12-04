@@ -1,0 +1,41 @@
+name: dryrun-test
+# Test only: does run_id scope the deletion? Dry run, nothing is deleted.
+on:
+  push:
+    paths: ['.github/workflows/dryrun-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello > art.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-of-this-run
+          path: art.txt
+  published-image:
+    needs: upload
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: action.yml as it is (docker://jimschubert/...:latest), run_id of a run that has no artifacts
+        uses: ./
+        with:
+          run_id: '1'
+          dry_run: 'true'
+          log_level: 'info'
+  branch-code:
+    needs: upload
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sed -i 's#^  image: docker://.*#  image: Dockerfile#' action.yml && grep -n "image:" action.yml
+      - name: action built from the Dockerfile of this branch, same run_id
+        uses: ./
+        with:
+          run_id: '1'
+          dry_run: 'true'
+          log_level: 'info'
