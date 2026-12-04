@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: run_id of a run that has no artifacts, expects none
+      - name: an existing run with no artifacts, expects none
         uses: ./
         with:
-          run_id: '1'
+          run_id: '47334559897'
           dry_run: 'true'
           log_level: 'info'
       - name: run_id of this run, expects only art-of-this-run
