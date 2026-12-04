@@ -32,7 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sed -i 's#^  image: docker://.*#  image: Dockerfile#' action.yml && grep -n "image:" action.yml
+      - run: |
+          sed -i 's#^  image: docker://.*#  image: Dockerfile#' action.yml
+          grep -n 'image' action.yml
       - name: action built from the Dockerfile of this branch, same run_id
         uses: ./
         with:
