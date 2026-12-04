@@ -1,0 +1,39 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - run: go test ./...
+
+  # Builds the action from this checkout and runs it in dry-run mode, scoped to this run:
+  # the log must list only this run's artifact.
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo probe > probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ github.run_id }}
+          path: probe.txt
+          retention-days: 1
+      - name: Dry run scoped to this run
+        uses: ./
+        with:
+          run_id: ${{ github.run_id }}
+          dry_run: 'true'
+          log_level: 'debug'
